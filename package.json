@@ -1,0 +1,31 @@
+{
+  "name": "claude-certified-architect-foundations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local workspace for working through the Claude Certified Architect — Foundations build exercises.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "tsx scripts/verify-env.ts",
+    "ex": "tsx",
+    "scaffold": "node scripts/scaffold-exercises.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.185",
+    "@anthropic-ai/sdk": "^0.105.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

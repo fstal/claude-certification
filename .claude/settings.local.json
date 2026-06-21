@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:claudecertificationguide.com)",
+      "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:registry.npmjs.org)",
+      "Bash(node scripts/scaffold-exercises.mjs)"
+    ]
+  }
+}
