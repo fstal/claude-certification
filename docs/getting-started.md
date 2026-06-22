@@ -33,8 +33,9 @@ From [`docs/references.md`](references.md) → **Foundations**, in this order:
    **`stop_reason`**. Exercise 1.1 is built directly on `stop_reason`, so don't
    skip it.
 3. [Models overview & IDs](https://platform.claude.com/docs/en/about-claude/models/overview)
-   — so the model ids in `src/lib/client.ts` (`claude-sonnet-4-6`,
-   `claude-haiku-4-5-…`) mean something.
+   — so the model ids in `src/lib/client.ts` mean something. This repo defaults to
+   **Haiku 4.5** to keep costs low; bump `DEFAULT_MODEL` in `.env` when an exercise
+   needs a stronger model.
 4. [TypeScript SDK guide](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript)
    — how the `@anthropic-ai/sdk` calls in the stubs are structured.
 

@@ -8,8 +8,12 @@ import Anthropic from "@anthropic-ai/sdk";
  * any model overrides are loaded from `.env` before this module is evaluated.
  */
 
-/** Model used for exercise work. Override with DEFAULT_MODEL in `.env`. */
-export const DEFAULT_MODEL = process.env.DEFAULT_MODEL ?? "claude-sonnet-4-6";
+/**
+ * Model used for exercise work. Defaults to Haiku 4.5 to keep costs low while
+ * learning; override with DEFAULT_MODEL in `.env` (e.g. `claude-sonnet-4-6`, or
+ * `claude-opus-4-8`) for the few exercises that genuinely need a stronger model.
+ */
+export const DEFAULT_MODEL = process.env.DEFAULT_MODEL ?? "claude-haiku-4-5-20251001";
 
 /** Cheap, fast model for smoke tests and trivial calls. Override with FAST_MODEL. */
 export const FAST_MODEL = process.env.FAST_MODEL ?? "claude-haiku-4-5-20251001";

@@ -50,10 +50,11 @@ If you're unsure whether a request wants a hint or a full solution, **ask**.
   the Agent SDK explicitly — pass `env`/options so the spawned process inherits
   `ANTHROPIC_BASE_URL` (and the key), and check the Agent SDK TS reference in
   `docs/references.md` for the current option names before assuming a fix.
-- **Models:** default to the constants in `src/lib/client.ts`
-  (`DEFAULT_MODEL` = `claude-sonnet-4-6`, `FAST_MODEL` = `claude-haiku-4-5-20251001`).
-  Prefer `FAST_MODEL` for cheap smoke tests. Use the latest Opus
-  (`claude-opus-4-8`) only when an exercise genuinely needs the strongest model.
+- **Models:** default to the constants in `src/lib/client.ts`. Both
+  `DEFAULT_MODEL` and `FAST_MODEL` default to `claude-haiku-4-5-20251001` to keep
+  costs low while learning. Bump `DEFAULT_MODEL` (via `.env`) to
+  `claude-sonnet-4-6` — or `claude-opus-4-8` for the strongest — only when an
+  exercise genuinely needs more capability than Haiku gives.
 - **The client:** import `getClient()` from `src/lib/client.ts`; don't construct
   `new Anthropic()` ad hoc. Entry points must `import "dotenv/config"` first.
   `getClient()` honours `ANTHROPIC_BASE_URL` for keys that route through a proxy /

@@ -40,6 +40,8 @@ npm run verify
 
 **Prerequisites:** Node.js ≥ 20 (you have it if `node --version` prints v20+), an
 Anthropic API key, and a little credit on the account for the live exercises.
+Exercises default to the cheap **Haiku 4.5** model to keep spend low — bump
+`DEFAULT_MODEL` in `.env` to a stronger model only when one genuinely needs it.
 
 ### Using a company proxy / LiteLLM gateway
 
@@ -50,8 +52,8 @@ otherwise you'll get a `401` from `api.anthropic.com`. In `.env`:
 ```bash
 ANTHROPIC_API_KEY=sk-...                      # your gateway/virtual key
 ANTHROPIC_BASE_URL=https://llm.netlight.ai    # SDK calls <base>/v1/messages
-# Optionally pin models the gateway actually exposes:
-# DEFAULT_MODEL=claude-sonnet-4-6
+# Models default to Haiku 4.5 (cheap); set these to names your gateway exposes:
+# DEFAULT_MODEL=claude-haiku-4-5-20251001
 # FAST_MODEL=claude-haiku-4-5-20251001
 ```
 
@@ -86,12 +88,21 @@ exercises/
 
 **A typical loop for one exercise:**
 
-1. Read the exercise `README.md` (goal, focus areas, success criteria, doc links).
-2. Sketch your approach in `NOTES.md`.
-3. Build your solution in `index.ts` (coding domains) or in the exercise folder
-   (config domains). Lean on your AI agent — but see the [collaboration rules](CLAUDE.md).
-4. Run it and iterate.
-5. Capture what you learned in `NOTES.md` and tick the box in [PROGRESS.md](PROGRESS.md).
+1. **Kick off with `/coach`** in Claude Code. It reads the brief, restates the
+   goal and success criteria, points you at the right docs, and asks one
+   diagnostic question — without solving it for you:
+   ```
+   /coach exercises/domain-1-agentic-architecture/1.1-multi-tool-agent-loop
+   ```
+2. **Read the linked docs first.** Each brief links the relevant section of
+   [`docs/references.md`](docs/references.md) — read it *before* writing code.
+3. **Build your own solution** in `index.ts` (coding domains) or the exercise
+   folder (config domains). Type the core logic yourself; lean on the agent for
+   review and hints, per the [collaboration rules](CLAUDE.md).
+4. **Run it and iterate** (`npm run ex -- <path>`), bringing your attempt back to
+   the agent for conceptual feedback against the success criteria.
+5. **Reflect:** capture takeaways in `NOTES.md` and tick the box in
+   [PROGRESS.md](PROGRESS.md).
 
 ### Running a coding exercise
 
