@@ -18,12 +18,12 @@ async function main(): Promise<void> {
   void client; // TODO: use the client to build your solution
 
   // Example call — uncomment to sanity-check your setup, then build the real thing:
-  // const res = await client.messages.create({
-  //   model: DEFAULT_MODEL,
-  //   max_tokens: 256,
-  //   messages: [{ role: "user", content: "Hello, Claude" }],
-  // });
-  // console.log(textOf(res));
+  const res = await client.messages.create({
+    model: DEFAULT_MODEL,
+    max_tokens: 256,
+    messages: [{ role: "user", content: "Hello, Claude" }],
+  });
+  console.log(textOf(res));
 
   console.log("TODO: implement Exercise 1.1 — Build a Multi-Tool Agent Loop. See ./README.md");
 }

@@ -14,6 +14,14 @@ export const DEFAULT_MODEL = process.env.DEFAULT_MODEL ?? "claude-sonnet-4-6";
 /** Cheap, fast model for smoke tests and trivial calls. Override with FAST_MODEL. */
 export const FAST_MODEL = process.env.FAST_MODEL ?? "claude-haiku-4-5-20251001";
 
+/**
+ * Optional override of the API endpoint. Set ANTHROPIC_BASE_URL in `.env` when
+ * your key routes through a gateway/proxy (e.g. a company LiteLLM endpoint)
+ * rather than api.anthropic.com. Trailing slashes are trimmed so the SDK builds
+ * `<base>/v1/messages` correctly. Leave unset to talk to Anthropic directly.
+ */
+export const BASE_URL = process.env.ANTHROPIC_BASE_URL?.replace(/\/+$/, "") || undefined;
+
 let _client: Anthropic | null = null;
 
 /**
@@ -27,12 +35,15 @@ export function getClient(): Anthropic {
       [
         "ANTHROPIC_API_KEY is not set (or is still the placeholder).",
         "  1. cp .env.example .env",
-        "  2. Add your key from https://console.anthropic.com/settings/keys",
-        "  3. Re-run `npm run verify`",
+        "  2. Add your key (Anthropic console key, or your proxy/LiteLLM key)",
+        "  3. If using a proxy, also set ANTHROPIC_BASE_URL",
+        "  4. Re-run `npm run verify`",
       ].join("\n"),
     );
   }
-  _client ??= new Anthropic({ apiKey });
+  // The SDK sends the key as the `x-api-key` header, which LiteLLM-style
+  // Anthropic endpoints accept. `baseURL` is only passed when configured.
+  _client ??= new Anthropic(BASE_URL ? { apiKey, baseURL: BASE_URL } : { apiKey });
   return _client;
 }
 

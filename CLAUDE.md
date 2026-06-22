@@ -40,12 +40,24 @@ If you're unsure whether a request wants a hint or a full solution, **ask**.
 - **SDKs:** `@anthropic-ai/sdk` (Messages API), `@anthropic-ai/claude-agent-sdk`
   (`query()` and agent features), `@modelcontextprotocol/sdk` (MCP). `zod` is
   available for schemas.
+- **⚠️ Agent SDK + proxy/gateway keys (Domain 1):** the owner's key may be a
+  LiteLLM/gateway virtual key reached via `ANTHROPIC_BASE_URL`. The Messages-API
+  client in `src/lib/client.ts` handles this. The **Claude Agent SDK** (`query()`)
+  does *not* go through that client — it spawns a bundled Claude Code process that
+  authenticates separately and may ignore `ANTHROPIC_BASE_URL`. So Domain 1's
+  agent exercises may fail to reach the gateway even though `npm run verify` and
+  the Messages-API exercises (Domains 2, 4, 5) work. If that happens, configure
+  the Agent SDK explicitly — pass `env`/options so the spawned process inherits
+  `ANTHROPIC_BASE_URL` (and the key), and check the Agent SDK TS reference in
+  `docs/references.md` for the current option names before assuming a fix.
 - **Models:** default to the constants in `src/lib/client.ts`
   (`DEFAULT_MODEL` = `claude-sonnet-4-6`, `FAST_MODEL` = `claude-haiku-4-5-20251001`).
   Prefer `FAST_MODEL` for cheap smoke tests. Use the latest Opus
   (`claude-opus-4-8`) only when an exercise genuinely needs the strongest model.
 - **The client:** import `getClient()` from `src/lib/client.ts`; don't construct
   `new Anthropic()` ad hoc. Entry points must `import "dotenv/config"` first.
+  `getClient()` honours `ANTHROPIC_BASE_URL` for keys that route through a proxy /
+  LiteLLM gateway — never bypass it with a hard-coded base URL or endpoint.
 - **Secrets:** the key lives in `.env` (gitignored). Never hard-code a key, never
   print it, never commit it. `.env.example` is the only committed env file.
 - **Keep it light:** match the existing scaffold's altitude. Don't add frameworks,

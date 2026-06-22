@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { getClient, textOf, FAST_MODEL } from "../src/lib/client";
+import { getClient, textOf, FAST_MODEL, BASE_URL } from "../src/lib/client";
 
 /**
  * Environment smoke test. Run with: `npm run verify`
@@ -24,6 +24,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
   console.log(`✓ ANTHROPIC_API_KEY found (${mask(key)})`);
+  console.log(`✓ Endpoint: ${BASE_URL ?? "https://api.anthropic.com (Anthropic direct)"}`);
 
   console.log(`→ Sending a tiny test request to ${FAST_MODEL} ...`);
   try {
@@ -42,7 +43,12 @@ async function main(): Promise<void> {
     console.error("\n✗ API request failed.");
     const status = (err as { status?: number }).status;
     if (status === 401) {
-      console.error("  → 401 Unauthorized: the API key looks invalid. Double-check .env.");
+      console.error("  → 401 Unauthorized. Check the key in .env, and — if your key");
+      console.error("    routes through a proxy/LiteLLM — that ANTHROPIC_BASE_URL is set");
+      console.error("    (otherwise the SDK calls api.anthropic.com, which rejects it).");
+    } else if (status === 404) {
+      console.error("  → 404: the model may not exist on this endpoint. Set DEFAULT_MODEL/");
+      console.error("    FAST_MODEL in .env to a model your proxy exposes.");
     } else if (status === 429) {
       console.error("  → 429 Rate limited / no credit. Check your plan and usage.");
     } else {

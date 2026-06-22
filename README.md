@@ -5,6 +5,11 @@ A local workspace for working through the **30 build exercises** from the
 one at a time, with an AI coding agent as your pair — scaffolding, running, and
 iterating on the work **without solving it for you upfront**.
 
+> **New here?** Read [`docs/getting-started.md`](docs/getting-started.md) first —
+> a short, ordered reading list that makes exercise 1.1 land instead of feeling
+> abrupt. Then kick off any exercise with the [`/coach`](.claude/commands/coach.md)
+> slash command in Claude Code.
+
 > The exercises are grouped into 5 domains. Coding exercises (Domains 1, 2, 4, 5)
 > are scaffolded in **TypeScript** against the official Anthropic + Claude Agent
 > SDKs. Domain 3 (Claude Code configuration) is config/markdown work and is
@@ -17,8 +22,11 @@ iterating on the work **without solving it for you upfront**.
 ```bash
 # 1. Add your API key locally (this file is gitignored)
 cp .env.example .env
-#    then edit .env and paste your key from
-#    https://console.anthropic.com/settings/keys
+#    then edit .env and paste your key.
+#    • Netlight colleagues: use your gateway key and keep
+#      ANTHROPIC_BASE_URL=https://llm.netlight.ai  (already set in .env.example)
+#    • Direct Anthropic users: paste a console key from
+#      https://console.anthropic.com/settings/keys and remove ANTHROPIC_BASE_URL
 
 # 2. Install dependencies
 npm install
@@ -32,6 +40,28 @@ npm run verify
 
 **Prerequisites:** Node.js ≥ 20 (you have it if `node --version` prints v20+), an
 Anthropic API key, and a little credit on the account for the live exercises.
+
+### Using a company proxy / LiteLLM gateway
+
+If your key is a **virtual key from a gateway** (e.g. a company LiteLLM proxy)
+rather than a direct Anthropic console key, the SDK must point at that gateway —
+otherwise you'll get a `401` from `api.anthropic.com`. In `.env`:
+
+```bash
+ANTHROPIC_API_KEY=sk-...                      # your gateway/virtual key
+ANTHROPIC_BASE_URL=https://llm.netlight.ai    # SDK calls <base>/v1/messages
+# Optionally pin models the gateway actually exposes:
+# DEFAULT_MODEL=claude-sonnet-4-6
+# FAST_MODEL=claude-haiku-4-5-20251001
+```
+
+> **Netlight colleagues:** the gateway is `https://llm.netlight.ai` — this is the
+> default in `.env.example`, so you only need to drop in your key. Everyone else
+> on a different gateway should change that URL (or remove it for Anthropic direct).
+
+`npm run verify` prints which endpoint it's using, so a misconfigured base URL is
+obvious. If you get a `404`, the model name isn't available on your gateway — set
+`DEFAULT_MODEL`/`FAST_MODEL` to one from its model list.
 
 ---
 
