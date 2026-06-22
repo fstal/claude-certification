@@ -22,11 +22,9 @@ iterating on the work **without solving it for you upfront**.
 ```bash
 # 1. Add your API key locally (this file is gitignored)
 cp .env.example .env
-#    then edit .env and paste your key.
-#    • Netlight colleagues: use your gateway key and keep
-#      ANTHROPIC_BASE_URL=https://llm.netlight.ai  (already set in .env.example)
-#    • Direct Anthropic users: paste a console key from
-#      https://console.anthropic.com/settings/keys and remove ANTHROPIC_BASE_URL
+#    then edit .env and paste your Anthropic API key from
+#    https://console.anthropic.com/settings/keys — that's all most people need.
+#    (On a proxy/gateway like Netlight's? See "Using a company proxy" below.)
 
 # 2. Install dependencies
 npm install
@@ -43,23 +41,23 @@ Anthropic API key, and a little credit on the account for the live exercises.
 Exercises default to the cheap **Haiku 4.5** model to keep spend low — bump
 `DEFAULT_MODEL` in `.env` to a stronger model only when one genuinely needs it.
 
-### Using a company proxy / LiteLLM gateway
+### Using a company proxy / LiteLLM gateway (optional)
 
-If your key is a **virtual key from a gateway** (e.g. a company LiteLLM proxy)
-rather than a direct Anthropic console key, the SDK must point at that gateway —
-otherwise you'll get a `401` from `api.anthropic.com`. In `.env`:
+By default the SDK talks directly to `api.anthropic.com`, so a normal console key
+just works — **you can skip this section.** Set `ANTHROPIC_BASE_URL` only if your
+key is a **virtual key from a gateway** (e.g. a company LiteLLM proxy); without it
+you'd get a `401`. In `.env`:
 
 ```bash
-ANTHROPIC_API_KEY=sk-...                      # your gateway/virtual key
-ANTHROPIC_BASE_URL=https://llm.netlight.ai    # SDK calls <base>/v1/messages
-# Models default to Haiku 4.5 (cheap); set these to names your gateway exposes:
+ANTHROPIC_API_KEY=sk-...                              # your gateway/virtual key
+ANTHROPIC_BASE_URL=https://your-gateway.example.com   # SDK calls <base>/v1/messages
+# If the gateway exposes different model names, pin them too:
 # DEFAULT_MODEL=claude-haiku-4-5-20251001
 # FAST_MODEL=claude-haiku-4-5-20251001
 ```
 
-> **Netlight colleagues:** the gateway is `https://llm.netlight.ai` — this is the
-> default in `.env.example`, so you only need to drop in your key. Everyone else
-> on a different gateway should change that URL (or remove it for Anthropic direct).
+> **Netlight colleagues:** the gateway is `https://llm.netlight.ai`. It's already
+> in `.env.example` as a commented line — just uncomment it and add your key.
 
 `npm run verify` prints which endpoint it's using, so a misconfigured base URL is
 obvious. If you get a `404`, the model name isn't available on your gateway — set

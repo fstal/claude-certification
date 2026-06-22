@@ -46,8 +46,9 @@ npm install
 npm run verify   # sends one tiny request; prints which endpoint it used
 ```
 
-If you're on the Netlight gateway, make sure `.env` has
-`ANTHROPIC_BASE_URL=https://llm.netlight.ai` (see the README's proxy section).
+A normal Anthropic API key works out of the box — `verify` will print
+`api.anthropic.com`. On a proxy/gateway, set `ANTHROPIC_BASE_URL` in `.env` first
+(Netlight colleagues use `https://llm.netlight.ai`); see the README's proxy section.
 
 ## 5. Start exercise 1.1 — in coaching mode
 
